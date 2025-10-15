@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Robo Thrusters Dashboard</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+    body {
+      background: radial-gradient(circle at top, #021527, #000);
+      color: #fff;
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    /* Login Box */
+    .login-box {
+      background: rgba(0, 0, 0, 0.8);
+      border: 1px solid #00f2ff;
+      border-radius: 15px;
+      padding: 40px;
+      text-align: center;
+      width: 320px;
+      box-shadow: 0 0 20px #00f2ff;
+      animation: glow 3s infinite alternate;
+    }
+    @keyframes glow {
+      from { box-shadow: 0 0 15px #00f2ff; }
+      to { box-shadow: 0 0 25px #00f2ff, 0 0 50px #007a7a; }
+    }
+
+    input {
+      width: 90%;
+      padding: 10px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 5px;
+      background: #111;
+      color: #0ff;
+      text-align: center;
+      font-size: 14px;
+    }
+    button {
+      background: linear-gradient(90deg, #00f2ff, #0077ff);
+      border: none;
+      border-radius: 5px;
+      padding: 10px 20px;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+      font-weight: bold;
+    }
+    button:hover {
+      background: linear-gradient(90deg, #00bfff, #00ffff);
+      transform: scale(1.05);
+    }
+
+    /* Dashboard */
+    .main-content {
+      display: none;
+      width: 90%;
+      max-width: 900px;
+      height: 90vh;
+      background: rgba(0, 0, 0, 0.8);
+      border: 1px solid #00f2ff;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 0 30px #00eaff;
+      overflow: auto;
+    }
+
+    h1 {
+      color: #00f2ff;
+      text-shadow: 0 0 15px #00ffff;
+    }
+
+    .tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 15px 0;
+    }
+
+    .tabs button {
+      margin: 8px;
+      background: #111;
+      border: 1px solid #00f2ff;
+      border-radius: 10px;
+      padding: 10px 15px;
+      color: #00f2ff;
+      transition: 0.3s;
+    }
+    .tabs button:hover {
+      background: #00f2ff;
+      color: black;
+      transform: scale(1.05);
+    }
+
+    .tab-content {
+      display: none;
+      background: rgba(0, 0, 0, 0.6);
+      padding: 20px;
+      border-radius: 15px;
+      border: 1px solid #00f2ff;
+      animation: fadeIn 0.5s;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    textarea {
+      width: 90%;
+      border-radius: 10px;
+      background: #111;
+      color: #0ff;
+      padding: 10px;
+      border: 1px solid #00f2ff;
+      margin-top: 10px;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      text-align: left;
+    }
+
+    li {
+      background: rgba(0, 255, 255, 0.1);
+      border: 1px solid #00f2ff;
+      border-radius: 8px;
+      margin: 5px 0;
+      padding: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Login Screen -->
+  <div class="login-box" id="loginBox">
+    <h2>🚀 Robo Thrusters Login</h2>
+    <input type="text" id="user" placeholder="Login ID">
+    <input type="password" id="pass" placeholder="Password">
+    <button onclick="login()">Login</button>
+    <p id="error" style="color: red; font-size: 14px;"></p>
+  </div>
+
+  <!-- Dashboard -->
+  <div class="main-content" id="mainContent">
+    <h1>Welcome to Robo Thrusters Dashboard ⚡</h1>
+
+    <div class="tabs">
+      <button onclick="showTab('members')">👥 Members</button>
+      <button onclick="showTab('secret')">🗝 Secret Docs</button>
+      <button onclick="showTab('add')">➕ Add Member</button>
+      <button onclick="showTab('announce')">📢 Announcements</button>
+      <button onclick="showTab('discuss')">💬 Discussion</button>
+    </div>
+
+    <!-- Members Tab -->
+    <div id="members" class="tab-content">
+      <h3>Core Team</h3>
+      <ul>
+        <li><b>Soham</b> — Leader</li>
+        <li><b>Tanveer</b> — Co-Leader</li>
+        <li><b>Dhruv</b> — Co-Leader</li>
+        <li><b>Vihaan</b> — Core Member</li>
+        <li><b>Aatharva</b> — Core Member</li>
+      </ul>
+    </div>
+
+    <!-- Secret Docs -->
+    <div id="secret" class="tab-content">
+      <h3>🛡 Secret Documents</h3>
+      <input type="password" id="secretPass" placeholder="Enter Secret Password">
+      <button onclick="openSecret()">Unlock</button>
+      <div id="secretData" style="display:none; margin-top:10px;">
+        <p><b>Project Status:</b> Robo Thrusters Prototype V2 is currently in advanced testing phase. 🤖</p>
+      </div>
+    </div>
+
+    <!-- Add Member -->
+    <div id="add" class="tab-content">
+      <h3>➕ Add New Member</h3>
+      <input type="text" id="newMember" placeholder="Member Name">
+      <input type="text" id="role" placeholder="Role">
+      <button onclick="addMember()">Add</button>
+      <ul id="memberList"></ul>
+    </div>
+
+    <!-- Announcements -->
+    <div id="announce" class="tab-content">
+      <h3>📢 Announcements</h3>
+      <textarea id="announcement" placeholder="Write announcement..."></textarea><br>
+      <button onclick="postAnnouncement()">Post</button>
+      <ul id="announcementList"></ul>
+    </div>
+
+    <!-- Discussion -->
+    <div id="discuss" class="tab-content">
+      <h3>💬 Team Discussion</h3>
+      <textarea id="discussionInput" placeholder="Write your message..."></textarea><br>
+      <button onclick="postDiscussion()">Send</button>
+      <ul id="discussionList"></ul>
+    </div>
+  </div>
+
+  <script>
+    // Login
+    function login() {
+      const id = document.getElementById("user").value;
+      const pw = document.getElementById("pass").value;
+      if (id === "robothrusters" && pw === "robothruster@123") {
+        document.getElementById("loginBox").style.display = "none";
+        document.getElementById("mainContent").style.display = "block";
+      } else {
+        document.getElementById("error").textContent = "❌ Incorrect ID or Password!";
+      }
+    }
+
+    // Tab switching
+    function showTab(tabName) {
+      document.querySelectorAll(".tab-content").forEach(tab => tab.style.display = "none");
+      document.getElementById(tabName).style.display = "block";
+    }
+
+    // Secret Docs
+    function openSecret() {
+      const pass = document.getElementById("secretPass").value;
+      if (pass === "robothruster@123") {
+        document.getElementById("secretData").style.display = "block";
+      } else {
+        alert("❌ Wrong secret password!");
+      }
+    }
+
+    // Add Member
+    function addMember() {
+      const name = document.getElementById("newMember").value;
+      const role = document.getElementById("role").value;
+      if (name && role) {
+        const li = document.createElement("li");
+        li.textContent = `${name} — ${role}`;
+        document.getElementById("memberList").appendChild(li);
+        document.getElementById("newMember").value = "";
+        document.getElementById("role").value = "";
+      }
+    }
+
+    // Announcements
+    function postAnnouncement() {
+      const text = document.getElementById("announcement").value;
+      if (text) {
+        const li = document.createElement("li");
+        li.textContent = "📢 " + text;
+        document.getElementById("announcementList").appendChild(li);
+        document.getElementById("announcement").value = "";
+      }
+    }
+
+    // Discussion
+    function postDiscussion() {
+      const text = document.getElementById("discussionInput").value;
+      if (text) {
+        const li = document.createElement("li");
+        li.textContent = "💬 " + text;
+        document.getElementById("discussionList").appendChild(li);
+        document.getElementById("discussionInput").value = "";
+      }
+    }
+  </script>
+</body>
+</html>
